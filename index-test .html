@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Web dengan Leaflet</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <style>
+        #map {
+            height: 500px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .info {
+            background-color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* MODIFIKASI 1: Skala peta kiri bawah */
+        .leaflet-control-scale {
+            margin-bottom: 10px !important;
+            margin-left: 10px !important;
+        }
+
+        /* MODIFIKASI 1: Keterangan/abstrak kanan bawah */
+        #map-wrapper {
+            position: relative;
+        }
+        #map-abstract {
+            position: absolute;
+            bottom: 18px;
+            right: 18px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.93);
+            padding: 10px 14px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            max-width: 260px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.6;
+            border-left: 4px solid #2980b9;
+        }
+        #map-abstract h4 {
+            margin: 0 0 4px 0;
+            font-size: 13px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        #map-abstract p {
+            margin: 0;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>?? Peta Interaktif dengan Leaflet</h1>
+    <div class="info">
+        <strong>?? Informasi:</strong> Geser dan zoom peta untuk menjelajahi area.
+    </div>
+    <!-- MODIFIKASI 1: Wrapper + keterangan kanan bawah -->
+    <div id="map-wrapper">
+        <div id="map"></div>
+        <div id="map-abstract">
+            <h4>&#128506; Peta Interaktif</h4>
+            <p><strong>Lokasi:</strong> Pulau Kapoposang, Kab. Pangkep, Sulawesi Selatan</p>
+            <p><strong>Sumber:</strong> OpenStreetMap &amp; Google Maps</p>
+            <p><strong>Keterangan:</strong> Peta zonasi geomorfologi terumbu karang P. Kapoposang.</p>
+        </div>
+    </div>
+
+    <script>
+        // Inisialisasi peta - pusatkan ke P. Kapoposang
+        var map = L.map('map').setView([-4.6936, 118.9450], 12);
+        
+        // MODIFIKASI 2: Ganti basemap ke Google Maps Satellite
+        L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+            attribution: '&copy; <a href="https://maps.google.com">Google Maps</a>',
+            maxZoom: 20
+        }).addTo(map);
+        
+        // MODIFIKASI 1: Tambahkan scale bar di kiri bawah
+        L.control.scale({
+            metric: true,
+            imperial: false,
+            position: 'bottomleft'
+        }).addTo(map);
+        
+        // Pindahkan kontrol zoom ke kiri bawah
+        map.zoomControl.setPosition('bottomleft');
+
+        // MODIFIKASI 3: Tambah titik point P. Kapoposang
+        var markerKapoposang = L.marker([-4.6936, 118.9450]).addTo(map);
+        markerKapoposang.bindPopup(
+            '<b>&#128205; Pulau Kapoposang</b><br>' +
+            'Kabupaten Pangkep, Sulawesi Selatan<br>' +
+            '<i>Koordinat: 4&#176;41\'S, 118&#176;56\'E</i>'
+        ).openPopup();
+        
+        console.log('Peta berhasil dimuat!');
+    </script>
+</body>
+</html>
